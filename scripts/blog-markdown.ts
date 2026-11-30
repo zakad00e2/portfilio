@@ -6,6 +6,13 @@ import { z } from "zod";
 
 const markdown = new MarkdownIt({ html: false });
 
+markdown.renderer.rules.link_open = (tokens, index, options, _env, renderer) => {
+  const link = tokens[index];
+  link.attrSet("target", "_blank");
+  link.attrSet("rel", "noopener noreferrer");
+  return renderer.renderToken(tokens, index, options);
+};
+
 // The page supplies the article's H1 from the title in its front matter.
 markdown.core.ruler.push("article-headings", ({ tokens }) => {
   for (const token of tokens) {
